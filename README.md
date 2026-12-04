@@ -52,11 +52,17 @@ Configuration steps and the seven-bit I2C / SVA conversion are in the
 
 ## Build and files
 
+Open this project's `.mtpj` in CS+ with CC-RL and select **Build / Rebuild**. Existing project build hooks run automatically.
+
+<details><summary>Optional command-line build</summary>
+
 Run in this project root using installed CS+/CC-RL and Windows PowerShell:
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File .\build.ps1
 ```
+
+</details>
 
 Use `-Compiler <CubeSuite+.exe>` for a different installed CS+ path. Firmware authoring/build requires no Python or JSON editor. Generated INC/identity files are outputs, not inputs. App/Transfer wrappers build only themselves.
 
@@ -131,3 +137,10 @@ Retain the `custom_func.c` callbacks and the selected startup adapter after code
   C3 remains85. The serial-programming security ID is a separate setting.
 - Boot retains compiled diagnostics but starts muted before App validation.
   No UART0 ASCII0/1 log-control or z/Z reset entry is exposed by Boot.
+
+## Role and startup flow
+
+- Role: Boot.
+- [G16 / UART Boot/App flow and platform differences](https://released.github.io/slide_boot_loader_for_RL78/architecture.html#boot-flow-g16-uart).
+- Transfer uses its own programmer HEX and has no Flash-update path.
+- Boot and App must retain matching image and IRQ contracts.
